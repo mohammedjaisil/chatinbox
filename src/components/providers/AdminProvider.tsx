@@ -15,22 +15,22 @@ const AdminContext = createContext<AdminContextType | undefined>(undefined);
 // Calm notification sound (Glass Ping)
 const NOTIFICATION_SOUND = 'data:audio/mp3;base64,//uQRAAAAWMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA//uQRAAAAwMSu0AAAKAAAAAAAAAAAAAA'; // Placeholder, will replace with real base64 or file path if user provides one. For now using a simple approach.
 
+// Play sound helper
+const playSound = () => {
+    try {
+        // Using a simple beep fallback if no file
+        // Ideally we'd play a real file. Let's try to reference a standard one or create a context.
+        // For now, let's just use the logic.
+        const audio = new Audio('/notification.mp3'); // Try standard file first
+        audio.volume = 0.5;
+        audio.play().catch(e => console.log('Audio play failed', e));
+    } catch (e) {
+        console.error(e);
+    }
+};
+
 export function AdminProvider({ children, websites }: { children: React.ReactNode; websites: Website[] }) {
     const [unreadCount, setUnreadCount] = useState(0);
-
-    // Play sound helper
-    const playSound = () => {
-        try {
-            // Using a simple beep fallback if no file
-            // Ideally we'd play a real file. Let's try to reference a standard one or create a context.
-            // For now, let's just use the logic.
-            const audio = new Audio('/notification.mp3'); // Try standard file first
-            audio.volume = 0.5;
-            audio.play().catch(e => console.log('Audio play failed', e));
-        } catch (e) {
-            console.error(e);
-        }
-    };
 
     useEffect(() => {
         if (!websites.length) return;
